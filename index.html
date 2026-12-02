@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BFL Reference HMI</title>
+  <!-- INGSOL reference HMI for a blown film line. Plain HTML/CSS/JS, opens from file://.
+       Rebuild target: Ignition 8.3 Perspective. See IGNITION-MAPPING.md. -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hdr"></header>
+    <div id="orderbar"></div>
+    <div id="banner" class="none"></div>
+    <main id="view"></main>
+    <footer id="footer"></footer>
+  </div>
+  <div id="popups"></div>
+  <div id="toast"></div>
+  <!-- Simulator strip: development tool, NOT part of the HMI. Hidden with ?nosim -->
+  <div id="simbar"><span class="sim-tag">SIMULATOR</span><span id="simInfo"></span><button id="simbtn" title="Simulator controls (not part of the HMI)">Simulator controls</button></div>
+  <aside id="simpanel" class="hidden"></aside>
+
+  <!-- core: tag model, alarms, history, security (no DOM) -->
+  <script src="js/core/tags.js"></script>
+  <script src="js/core/udts.js"></script>
+  <script src="js/core/alarms.js"></script>
+  <script src="js/core/history.js"></script>
+  <script src="js/core/exprtags.js"></script>
+  <script src="js/core/security.js"></script>
+  <script src="js/core/site.js"></script>
+  <script src="js/core/recipes.js"></script>
+  <script src="js/core/rolls.js"></script>
+  <!-- view layer -->
+  <script src="js/ui/ui-core.js"></script>
+  <script src="js/ui/icons.js"></script>
+  <script src="js/ui/templates.js"></script>
+  <script src="js/ui/symbols.js"></script>
+  <script src="js/ui/popups.js"></script>
+  <script src="js/ui/faceplates.js"></script>
+  <script src="js/app/shell.js"></script>
+  <!-- screens (one file per Perspective view) -->
+  <script src="js/screens/overview.js"></script>
+  <script src="js/screens/conveyor.js"></script>
+  <script src="js/screens/extruders.js"></script>
+  <script src="js/screens/dosing.js"></script>
+  <script src="js/screens/cooling.js"></script>
+  <script src="js/screens/profile.js"></script>
+  <script src="js/screens/winder.js"></script>
+  <script src="js/screens/recipes.js"></script>
+  <script src="js/screens/alarms.js"></script>
+  <script src="js/screens/trends.js"></script>
+  <!-- simulation (stands in for the PLC; replaced by OPC UA tags in Ignition) -->
+  <script src="js/sim/sim-profiles.js"></script>
+  <script src="js/sim/sim-engine.js"></script>
+  <script src="js/sim/sim-conveying.js"></script>
+  <script src="js/sim/sim-panel.js"></script>
+  <script src="js/sim/sim-archive.js"></script>
+  <script src="js/sim/sim-backfill.js"></script>
+  <!-- boot -->
+  <script src="js/app/main.js"></script>
+</body>
+</html>
